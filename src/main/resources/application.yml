@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/likeproject?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: 192.168.192.132
+      port: 6379
+      password: 123456
+      database: 0
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+#  thymeleaf:
+
+#设置session的有效期12h 避免超长待机
+session:
+  store-type: none #不进行持久化存储 只保存在服务器的内存中
+  timeout: 12h
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+#mybatis驼峰命名
